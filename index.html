@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolHub - Free Micro Tools</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#f6f7fb}header{background:#111827;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;position:sticky;top:0}header b{font-size:24px}header b span{color:#22c55e}.hero{text-align:center;padding:30px 16px}.hero h1{font-size:30px}.search{max-width:550px;margin:16px auto;display:flex;background:#fff;border-radius:50px;padding:6px;box-shadow:0 5px 20px rgba(0,0,0,.08)}.search input{flex:1;border:none;outline:none;padding:12px 16px}.search button{background:#22c55e;color:#fff;border:none;padding:12px 20px;border-radius:50px;cursor:pointer}h2{max-width:1000px;margin:18px auto 10px;padding:0 16px}.grid{max-width:1000px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.card{background:#fff;border-radius:14px;padding:16px 10px;text-align:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}.card div{font-size:28px}.card b{display:block;margin:6px 0 3px;font-size:14px}.card small{color:#777;font-size:12px}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;align-items:center;justify-content:center;padding:14px}.modal.open{display:flex}.box{background:#fff;width:100%;max-width:500px;border-radius:16px;padding:20px;max-height:92vh;overflow:auto}.box input,.box textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0}.btn{background:#22c55e;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;cursor:pointer;margin-top:8px;font-size:16px}.btn2{background:#111827;color:#fff;border:none;padding:10px;width:100%;border-radius:10px;margin-top:6px;cursor:pointer}.out{background:#f3f4f6;padding:12px;border-radius:10px;margin-top:10px;white-space:pre-wrap;word-break:break-word}.close{float:right;cursor:pointer;font-size:24px}footer{text-align:center;padding:25px;color:#777;font-size:13px}</style></head>
+<body><header><b>Tool<span>Hub</span></b><span>🌍 Free Tools</span></header>
+<div class="hero"><h1>All Micro Tools.<br>One Place. 100% Free.</h1><p>No Login • Fast • Works Worldwide</p><div class="search"><input id="search" placeholder="Search tool..."><button onclick="doSearch()">Search</button></div></div>
+<h2>🛠️ All Micro Tools - Sab Working Hai</h2><div class="grid" id="grid"></div>
+<footer>© 2026 ToolHub - Made for World 🌍</footer>
+<div class="modal" id="modal"><div class="box"><span class="close" onclick="closeModal()">×</span><div id="mc"></div></div></div>
+<script>
+const tools=[
+{name:"Password Generator",icon:"🔐",desc:"#Blue_Jump$@005 Style"},
+{name:"Word Counter",icon:"📝",desc:"Words & Chars"},
+{name:"Age Calculator",icon:"🔢",desc:"Exact Age"},
+{name:"BMI Calculator",icon:"⚖️",desc:"Health Check"},
+{name:"EMI Calculator",icon:"💰",desc:"Loan EMI"},
+{name:"QR Code Generator",icon:"📷",desc:"Instant QR"},
+{name:"Color Picker",icon:"🎨",desc:"Copy Hex"},
+{name:"Stopwatch",icon:"⏱️",desc:"Start / Stop"},
+{name:"To-Do List",icon:"📋",desc:"Save Tasks"},
+{name:"Case Converter",icon:"🔤",desc:"UPPER / lower"},
+{name:"Percentage Calculator",icon:"📐",desc:"Quick %"},
+{name:"Random Number",icon:"🎲",desc:"Lucky Number"},
+{name:"Image Compressor",icon:"🗜️",desc:"Compress Image"},
+{name:"Image Resizer",icon:"↔️",desc:"Resize Image"},
+{name:"Hashtag Generator",icon:"🔗",desc:"For Instagram"},
+];
+function card(t){return `<div class="card" onclick="openTool('${t.name}')"><div>${t.icon}</div><b>${t.name}</b><small>${t.desc}</small></div>`}
+function render(){document.getElementById('grid').innerHTML='';tools.forEach(t=>document.getElementById('grid').innerHTML+=card(t));}
+function doSearch(){let q=document.getElementById('search').value.toLowerCase();let l=tools.filter(t=>t.name.toLowerCase().includes(q));document.getElementById('grid').innerHTML='';l.forEach(t=>document.getElementById('grid').innerHTML+=card(t));}
+let timer=null,sec=0;
+function openTool(name){
+let m=document.getElementById('modal');m.classList.add('open');let c=document.getElementById('mc');
+if(name==='Password Generator')c.innerHTML=`<h3>🔐 Password Generator</h3><p style="color:#666;font-size:13px">Style: #Blue_Jump$@005 jaisa - Strong + Yaad karne me easy</p><button class="btn" onclick="genPass()">Generate Password ✨</button><div class="out" id="out" style="font-size:20px;text-align:center;font-weight:bold">#Blue_Jump$@005</div><button class="btn2" onclick="copyOut()">Copy Password</button><button class="btn2" onclick="genPass()">Generate Again 🔄</button>`;
+else if(name==='Word Counter')c.innerHTML=`<h3>📝 Word Counter</h3><textarea id="txt" rows="5" placeholder="Type here..." oninput="countWords()"></textarea><div class="out" id="out">Words: 0</div>`;
+else if(name==='Age Calculator')c.innerHTML=`<h3>🔢 Age Calculator</h3><input type="date" id="dob"><button class="btn" onclick="calcAge()">Calculate</button><div class="out" id="out"></div>`;
+else if(name==='BMI Calculator')c.innerHTML=`<h3>⚖️ BMI Calculator</h3><input id="h" placeholder="Height cm"><input id="w" placeholder="Weight kg"><button class="btn" onclick="calcBMI()">Calculate</button><div class="out" id="out"></div>`;
+else if(name==='EMI Calculator')c.innerHTML=`<h3>💰 EMI Calculator</h3><input id="loan" placeholder="Loan Amount"><input id="rate" placeholder="Interest %"><input id="months" placeholder="Months"><button class="btn" onclick="calcEMI()">Calculate</button><div class="out" id="out"></div>`;
+else if(name==='Percentage Calculator')c.innerHTML=`<h3>📐 Percentage</h3><input id="a" placeholder="e.g. 20"><input id="b" placeholder="of 500"><button class="btn" onclick="calcPer()">Calculate</button><div class="out" id="out"></div>`;
+else if(name==='QR Code Generator')c.innerHTML=`<h3>📷 QR Generator</h3><input id="qrtext" placeholder="Text / Link"><button class="btn" onclick="genQR()">Generate QR</button><div class="out" id="out" style="text-align:center"></div>`;
+else if(name==='Case Converter')c.innerHTML=`<h3>🔤 Case Converter</h3><textarea id="txt" rows="4"></textarea><button class="btn" onclick="toUpper()">UPPERCASE</button><button class="btn2" onclick="toLower()">lowercase</button><div class="out" id="out"></div>`;
+else if(name==='Color Picker')c.innerHTML=`<h3>🎨 Color Picker</h3><input type="color" id="col" value="#22c55e" oninput="showCol()" style="height:60px"><div class="out" id="out">#22c55e</div><button class="btn2" onclick="copyOut()">Copy Code</button>`;
+else if(name==='Random Number')c.innerHTML=`<h3>🎲 Random Number</h3><input id="min" placeholder="Min 1"><input id="max" placeholder="Max 100"><button class="btn" onclick="randNum()">Generate</button><div class="out" id="out" style="font-size:28px;text-align:center"></div>`;
+else if(name==='Stopwatch')c.innerHTML=`<h3>⏱️ Stopwatch</h3><div class="out" id="out" style="font-size:32px;text-align:center">0 sec</div><button class="btn" onclick="startTimer()">Start</button><button class="btn2" onclick="stopTimer()">Stop</button><button class="btn2" onclick="resetTimer()">Reset</button>`;
+else if(name==='To-Do List')c.innerHTML=`<h3>📋 To-Do List</h3><input id="task" placeholder="New Task..."><button class="btn" onclick="addTodo()">Add Task</button><div class="out" id="todoList">No tasks yet</div>`;
+else if(name==='Hashtag Generator')c.innerHTML=`<h3>🔗 Hashtag Generator</h3><input id="topic" placeholder="Topic e.g. travel"><button class="btn" onclick="genHash()">Generate</button><div class="out" id="out"></div>`;
+else if(name==='Image Compressor')c.innerHTML=`<h3>🗜️ Image Compressor</h3><input type="file" id="img" accept="image/*"><button class="btn" onclick="compressImg()">Compress</button><div class="out" id="out"></div><a id="dl" style="display:none" download="compressed.jpg"><button class="btn2">Download Compressed</button></a>`;
+else if(name==='Image Resizer')c.innerHTML=`<h3>↔️ Image Resizer</h3><input type="file" id="img" accept="image/*"><input id="nw" placeholder="Width e.g. 500"><input id="nh" placeholder="Height e.g. 500"><button class="btn" onclick="resizeImg()">Resize</button><div class="out" id="out"></div><a id="dl" style="display:none" download="resized.png"><button class="btn2">Download Resized</button></a>`;
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');stopTimer();}
+function genPass(){
+let words=["Blue","Red","Green","Cool","Fast","Super","King","Star","Tiger","Lion","Eagle","Wolf","Fire","Ocean","Moon","Sun","Rock","Iron","Gold","Silver","Happy","Brave","Smart","Power","Magic"];
+let words2=["Jump","Run","Fly","King","Star","Tiger","Lion","Dance","Fire","Wave","Storm","Blaze","Rider","Hunter","Master","Hero","Boss","Champ","Legend","Winner"];
+let w1=words[Math.floor(Math.random()*words.length)];
+let w2=words2[Math.floor(Math.random()*words2.length)];
+let num=String(Math.floor(Math.random()*900)+100).padStart(3,'0');
+let symbols=["$@","$#","@#","$*","#@","@$"];
+let s=symbols[Math.floor(Math.random()*symbols.length)];
+let pass=`#${w1}_${w2}${s}${num}`;
+document.getElementById('out').innerText=pass;
+}
+function copyOut(){let t=document.getElementById('out').innerText;navigator.clipboard.writeText(t);alert('Copied: '+t);}
+function countWords(){let t=document.getElementById('txt').value;let w=t.trim()?t.trim().split(/\s+/).length:0;document.getElementById('out').innerText=`Words: ${w}\nCharacters: ${t.length}`;}
+function calcAge(){let d=new Date(document.getElementById('dob').value);let now=new Date();let age=now.getFullYear()-d.getFullYear();document.getElementById('out').innerText=`Age: ${age} Years\nTotal Days: ${Math.floor((now-d)/86400000)}`;}
+function calcBMI(){let h=+document.getElementById('h').value/100;let w=+document.getElementById('w').value;let bmi=(w/(h*h)).toFixed(1);document.getElementById('out').innerText=`BMI: ${bmi}`;}
+function calcEMI(){let P=+document.getElementById('loan').value;let r=+document.getElementById('rate').value/1200;let n=+document.getElementById('months').value;let emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);document.getElementById('out').innerText=`Monthly EMI: ₹${emi.toFixed(0)}`;}
+function calcPer(){let a=+document.getElementById('a').value;let b=+document.getElementById('b').value;document.getElementById('out').innerText=`${a}% of ${b} = ${(a*b/100).toFixed(2)}`;}
+function genQR(){let t=document.getElementById('qrtext').value;document.getElementById('out').innerHTML=`<img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(t)}">`;}
+function toUpper(){document.getElementById('out').innerText=document.getElementById('txt').value.toUpperCase();}
+function toLower(){document.getElementById('out').innerText=document.getElementById('txt').value.toLowerCase();}
+function showCol(){document.getElementById('out').innerText=document.getElementById('col').value;}
+function randNum(){let mn=+document.getElementById('min').value||1;let mx=+document.getElementById('max').value||100;document.getElementById('out').innerText=Math.floor(Math.random()*(mx-mn+1))+mn;}
+function startTimer(){if(timer)return;timer=setInterval(()=>{sec++;document.getElementById('out').innerText=sec+' sec';},1000);}
+function stopTimer(){clearInterval(timer);timer=null;}
+function resetTimer(){stopTimer();sec=0;document.getElementById('out').innerText='0 sec';}
+function addTodo(){let t=document.getElementById('task').value;if(!t)return;let l=document.getElementById('todoList');if(l.innerText==='No tasks yet')l.innerText='';l.innerText+='✅ '+t+'\n';document.getElementById('task').value='';}
+function genHash(){let t=document.getElementById('topic').value||'viral';document.getElementById('out').innerText=`#${t} #${t}love #trending #viral #explorepage #reels #fyp`;}
+function handleImg(cb){let f=document.getElementById('img').files[0];if(!f){alert('Pehle Image Select Karo');return;}let r=new FileReader();r.onload=e=>{let im=new Image();im.onload=()=>cb(im);im.src=e.target.result;};r.readAsDataURL(f);}
+function compressImg(){handleImg(im=>{let c=document.createElement('canvas');c.width=im.width*0.6;c.height=im.height*0.6;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let url=c.toDataURL('image/jpeg',0.6);document.getElementById('out').innerText=`✅ Compressed!`;let a=document.getElementById('dl');a.href=url;a.style.display='block';});}
+function resizeImg(){handleImg(im=>{let w=+document.getElementById('nw').value||500;let h=+document.getElementById('nh').value||500;let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let url=c.toDataURL('image/png');document.getElementById('out').innerText=`✅ Resized to ${w}x${h}`;let a=document.getElementById('dl');a.href=url;a.style.display='block';});}
+render();
+</script></body></html>
