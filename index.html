@@ -80,4 +80,8 @@ function handleImg(cb){let f=document.getElementById('img').files[0];if(!f){aler
 function compressImg(){handleImg(im=>{let c=document.createElement('canvas');c.width=im.width*0.6;c.height=im.height*0.6;c.getContext('2d').drawImage(im,0,0,c.width,c.height);let url=c.toDataURL('image/jpeg',0.6);document.getElementById('out').innerText=`✅ Compressed!`;let a=document.getElementById('dl');a.href=url;a.style.display='block';});}
 function resizeImg(){handleImg(im=>{let w=+document.getElementById('nw').value||500;let h=+document.getElementById('nh').value||500;let c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);let url=c.toDataURL('image/png');document.getElementById('out').innerText=`✅ Resized to ${w}x${h}`;let a=document.getElementById('dl');a.href=url;a.style.display='block';});}
 render();
-</script></body></html>
+  </script>
+  <a href="about.html">About Us</a> |
+<a href="contact.html">Contact Us</a> |
+<a href="privacy.html">Privacy Policy</a>
+</body></html>
